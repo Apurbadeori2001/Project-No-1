@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saki-dark: #111111;
+  --color-saki-cream: #F7F5F0;
+  --color-saki-accent: #D9534F;
+  --color-saki-accent-hover: #c9302c;
+  --color-saki-glow: rgba(217, 83, 79, 0.4);
+}
+
+body {
+  background-color: var(--color-saki-dark);
+  color: white;
+}
+
+.glow-red {
+  background: radial-gradient(circle at 50% 50%, rgba(217, 83, 79, 0.25) 0%, rgba(17, 17, 17, 0) 70%);
+}
+
+.pill-nav {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9999px;
+}
+
+.admin-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(217, 83, 79, 0.2);
+  color: #D9534F;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: inline-block;
+}

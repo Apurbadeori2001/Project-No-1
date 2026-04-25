@@ -26,19 +26,25 @@ const defaultPosts: Post[] = [
   // Bento Grid
   { id: "bg1", image_url: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop", title: "Our Process", section_tag: "BentoGrid" },
   { id: "bg2", image_url: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop", title: "The Farm", section_tag: "BentoGrid" },
-  { id: "bg3", image_url: "https://images.unsplash.com/photo-1495474472205-51f7bbac8537?q=80&w=800&auto=format&fit=crop", title: "The Cup", section_tag: "BentoGrid" },
+  { id: "bg3", image_url: "https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=800&auto=format&fit=crop", title: "The Cup", section_tag: "BentoGrid" },
 ];
 
 interface StoreContextType {
   posts: Post[];
   addPost: (post: Omit<Post, "id">) => void;
   getShuffledByTag: (tag: SectionTag, limit?: number) => Post[];
+  isAdminOpen: boolean;
+  setIsAdminOpen: (open: boolean) => void;
+  isAdminAuthenticated: boolean;
+  setIsAdminAuthenticated: (auth: boolean) => void;
 }
 
 const StoreContext = createContext<StoreContextType | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [posts, setPosts] = useState<Post[]>(defaultPosts);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
 
   const addPost = React.useCallback((newPost: Omit<Post, "id">) => {
     const post: Post = { ...newPost, id: Math.random().toString(36).substring(7) };
@@ -52,7 +58,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [posts]);
 
   return (
-    <StoreContext.Provider value={{ posts, addPost, getShuffledByTag }}>
+    <StoreContext.Provider value={{ 
+      posts, 
+      addPost, 
+      getShuffledByTag,
+      isAdminOpen,
+      setIsAdminOpen,
+      isAdminAuthenticated,
+      setIsAdminAuthenticated
+    }}>
       {children}
     </StoreContext.Provider>
   );

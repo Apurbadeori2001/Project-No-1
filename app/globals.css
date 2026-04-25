@@ -36,3 +36,11 @@ body {
   margin-bottom: 8px;
   display: inline-block;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
